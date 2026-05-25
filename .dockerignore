@@ -1,0 +1,12 @@
+.git
+.pytest_cache
+__pycache__
+*.pyc
+.env
+.venv
+venv
+app/models/*.pt
+app/models/easyocr/*
+tests/data/images/*
+Tehnicheskoe_zadanie_ANPR_LPR.pdf
+implementation_plan.md

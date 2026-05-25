@@ -1,0 +1,46 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - generic [ref=e4]:
+      - generic [ref=e5]:
+        - heading "ANPR/LPR" [level=1] [ref=e6]
+        - generic [ref=e7]: Распознавание ГРНЗ Республики Казахстан
+      - generic [ref=e10]: Сервис готов
+  - main [ref=e11]:
+    - generic [ref=e12]:
+      - heading "Загрузка изображения" [level=2] [ref=e14]
+      - generic [ref=e15]:
+        - generic [ref=e16]:
+          - text: API key
+          - textbox "API key" [ref=e17]: test-key
+        - button "Выбрать изображение" [ref=e18] [cursor=pointer]:
+          - generic [ref=e19]:
+            - strong [ref=e20]: Выберите фото или перетащите файл сюда
+            - text: Поддерживаются JPEG, PNG и другие форматы, которые читает Pillow/OpenCV.
+        - generic [ref=e21]:
+          - button "Распознать" [disabled] [ref=e22]
+          - button "Очистить" [ref=e23] [cursor=pointer]
+        - generic [ref=e24]:
+          - generic [ref=e25]: Тестовые изображения
+          - generic [ref=e26]:
+            - button "143 ABA 12" [ref=e27] [cursor=pointer]
+            - button "429 HUA 12" [ref=e28] [cursor=pointer]
+    - generic [ref=e29]:
+      - heading "Результат" [level=2] [ref=e31]
+      - generic [ref=e32]:
+        - generic [ref=e33]:
+          - generic [ref=e34]: Предпросмотр появится после выбора файла.
+          - img "Загруженное изображение" [ref=e35]
+        - generic [ref=e36]:
+          - generic [ref=e37]:
+            - generic [ref=e38]: Номер
+            - strong [ref=e39]: нет данных
+          - generic [ref=e40]:
+            - generic [ref=e41]: Формат
+            - strong [ref=e42]: нет данных
+          - generic [ref=e43]:
+            - generic [ref=e44]: Confidence
+            - strong [ref=e45]: нет данных
+          - generic [ref=e46]:
+            - generic [ref=e47]: Время
+            - strong [ref=e48]: нет данных
+        - generic [ref=e49]: "{}"

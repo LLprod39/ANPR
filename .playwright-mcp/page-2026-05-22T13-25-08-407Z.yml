@@ -1,0 +1,71 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - generic [ref=e4]:
+      - generic [ref=e5]:
+        - heading "ANPR/LPR" [level=1] [ref=e6]
+        - generic [ref=e7]: Распознавание ГРНЗ Республики Казахстан
+      - generic [ref=e10]: Сервис готов
+  - main [ref=e11]:
+    - generic [ref=e12]:
+      - heading "Загрузка изображения" [level=2] [ref=e14]
+      - generic [ref=e15]:
+        - generic [ref=e16]:
+          - text: API key
+          - textbox "API key" [ref=e17]: test-key
+        - button "Выбрать изображение" [ref=e18] [cursor=pointer]:
+          - generic [ref=e19]:
+            - strong [ref=e20]: Выберите фото или перетащите файл сюда
+            - text: Поддерживаются JPEG, PNG и другие форматы, которые читает Pillow/OpenCV.
+        - generic [ref=e73]:
+          - generic [ref=e74]: wikimedia_tank_500_astana.jpg
+          - generic [ref=e75]: 291.4 KB
+          - generic [ref=e76]: image/jpeg
+        - generic [ref=e21]:
+          - button "Распознать" [ref=e22] [cursor=pointer]
+          - button "Очистить" [ref=e23] [cursor=pointer]
+        - generic [ref=e24]:
+          - generic [ref=e25]: Тестовые изображения
+          - generic [ref=e26]:
+            - button "143 ABA 12" [ref=e27] [cursor=pointer]
+            - button "429 HUA 12" [ref=e28] [cursor=pointer]
+            - button "798 AGT 03" [active] [ref=e29] [cursor=pointer]
+    - generic [ref=e30]:
+      - heading "Результат" [level=2] [ref=e32]
+      - generic [ref=e33]:
+        - img "Загруженное изображение" [ref=e36]
+        - generic [ref=e37]:
+          - generic [ref=e38]:
+            - generic [ref=e39]: Номер
+            - strong [ref=e40]: нет данных
+          - generic [ref=e41]:
+            - generic [ref=e42]: Формат
+            - strong [ref=e43]: нет данных
+          - generic [ref=e44]:
+            - generic [ref=e45]: Confidence
+            - strong [ref=e46]: нет данных
+          - generic [ref=e47]:
+            - generic [ref=e48]: Время
+            - strong [ref=e49]: нет данных
+        - generic [ref=e50]:
+          - generic [ref=e51]:
+            - generic [ref=e52]: Raw OCR
+            - strong [ref=e53]: нет данных
+          - generic [ref=e54]:
+            - generic [ref=e55]: OCR backend
+            - strong [ref=e56]: нет данных
+          - generic [ref=e57]:
+            - generic [ref=e58]: OCR confidence
+            - strong [ref=e59]: нет данных
+          - generic [ref=e60]:
+            - generic [ref=e61]: Detector confidence
+            - strong [ref=e62]: нет данных
+          - generic [ref=e63]:
+            - generic [ref=e64]: Candidate
+            - strong [ref=e65]: нет данных
+          - generic [ref=e66]:
+            - generic [ref=e67]: Crop
+            - strong [ref=e68]: нет данных
+          - generic [ref=e69]:
+            - generic [ref=e70]: Reason
+            - strong [ref=e71]: нет данных
+        - generic [ref=e72]: "{}"

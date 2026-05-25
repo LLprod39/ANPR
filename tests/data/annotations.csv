@@ -1,0 +1,5 @@
+image_path,expected_plate,formatted_plate,plate_type,conditions,bbox_x,bbox_y,bbox_w,bbox_h
+tests/data/images/wikimedia_license_plate_of_kazakhstan.jpg,429HUA12,429 HUA 12,civil,wikimedia_closeup,,,,
+tests/data/images/wikimedia_license_plate_2012.png,143ABA12,143 ABA 12,civil,wikimedia_template,,,,
+tests/data/images/wikimedia_tank_500_astana.jpg,798AGT03,798 AGT 03,civil,wikimedia_vehicle_small_plate,,,,
+tests/data/images/wikimedia_geely_atlas_astana.jpg,880APE01,880 APE 01,civil,wikimedia_vehicle_shaded_plate,,,,

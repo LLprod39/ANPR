@@ -1,0 +1,848 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ANPR/LPR UI</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f7f9;
+      --panel: #ffffff;
+      --panel-soft: #eef4f7;
+      --text: #1b2329;
+      --muted: #65727d;
+      --border: #d8e0e6;
+      --accent: #0f7b6c;
+      --accent-dark: #075f53;
+      --danger: #b42318;
+      --ok: #137333;
+      --warning: #9a6700;
+      --shadow: 0 14px 34px rgba(26, 38, 48, 0.08);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    .shell {
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr;
+    }
+
+    .topbar {
+      border-bottom: 1px solid var(--border);
+      background: #fff;
+    }
+
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.2;
+      font-weight: 760;
+      letter-spacing: 0;
+    }
+
+    .brand span {
+      color: var(--muted);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .status-line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--warning);
+      box-shadow: 0 0 0 3px rgba(154, 103, 0, 0.12);
+      flex: none;
+    }
+
+    .status-dot.ok {
+      background: var(--ok);
+      box-shadow: 0 0 0 3px rgba(19, 115, 51, 0.12);
+    }
+
+    .status-dot.err {
+      background: var(--danger);
+      box-shadow: 0 0 0 3px rgba(180, 35, 24, 0.12);
+    }
+
+    main {
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 22px 20px 32px;
+      display: grid;
+      grid-template-columns: minmax(320px, 0.9fr) minmax(420px, 1.3fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-header {
+      padding: 16px 18px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .panel-header h2 {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.2;
+      font-weight: 720;
+      letter-spacing: 0;
+    }
+
+    .panel-body {
+      padding: 18px;
+    }
+
+    .stack {
+      display: grid;
+      gap: 14px;
+    }
+
+    label {
+      display: grid;
+      gap: 7px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 650;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 11px;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+    }
+
+    input[type="text"]:focus,
+    input[type="password"]:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(15, 123, 108, 0.12);
+    }
+
+    .dropzone {
+      min-height: 178px;
+      border: 1.5px dashed #9fb1bd;
+      border-radius: 8px;
+      background: var(--panel-soft);
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      text-align: center;
+      color: var(--muted);
+      cursor: pointer;
+      transition: border-color 120ms ease, background 120ms ease;
+    }
+
+    .dropzone.dragover {
+      border-color: var(--accent);
+      background: #e4f3ef;
+    }
+
+    .dropzone strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--text);
+      font-size: 16px;
+    }
+
+    .file-meta {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 9px;
+      background: #fff;
+      color: var(--muted);
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 1px solid transparent;
+      border-radius: 6px;
+      min-height: 40px;
+      padding: 0 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      color: #fff;
+      background: var(--accent);
+      font-weight: 700;
+    }
+
+    .btn:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn.secondary {
+      background: #fff;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn.secondary:hover {
+      background: #f3f5f7;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .sample-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .sample {
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 6px;
+      padding: 8px;
+      min-height: 38px;
+      cursor: pointer;
+      text-align: left;
+      color: var(--text);
+    }
+
+    .sample:hover {
+      border-color: var(--accent);
+    }
+
+    .preview-wrap {
+      position: relative;
+      width: 100%;
+      min-height: 320px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #111820;
+      display: grid;
+      place-items: center;
+    }
+
+    .preview-placeholder {
+      color: #a7b1ba;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .preview-wrap img {
+      display: block;
+      max-width: 100%;
+      max-height: 620px;
+      width: auto;
+      height: auto;
+    }
+
+    .bbox {
+      position: absolute;
+      border: 3px solid #20c997;
+      box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.18);
+      display: none;
+      pointer-events: none;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .metric {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      padding: 11px;
+      min-height: 76px;
+    }
+
+    .metric span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 7px;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 18px;
+      line-height: 1.2;
+      overflow-wrap: anywhere;
+    }
+
+    .metric strong.empty {
+      color: var(--danger);
+    }
+
+    .json {
+      margin: 14px 0 0;
+      background: #111820;
+      color: #d7edf0;
+      border-radius: 8px;
+      padding: 14px;
+      overflow: auto;
+      max-height: 310px;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .diagnostics {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .diagnostic {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fbfcfd;
+      padding: 10px;
+      min-height: 62px;
+    }
+
+    .diagnostic span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+
+    .diagnostic strong {
+      font-size: 14px;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+    }
+
+    .notice {
+      border-radius: 8px;
+      padding: 11px 12px;
+      background: #fff8e1;
+      border: 1px solid #f3d37a;
+      color: #6f4b00;
+      font-size: 13px;
+      display: none;
+    }
+
+    .notice.error {
+      display: block;
+      background: #fff1f0;
+      border-color: #ffccc7;
+      color: var(--danger);
+    }
+
+    .notice.ok {
+      display: block;
+      background: #edf8f1;
+      border-color: #b9e4c9;
+      color: var(--ok);
+    }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      border-top-color: #fff;
+      border-radius: 50%;
+      display: none;
+      animation: spin 800ms linear infinite;
+    }
+
+    .loading .spinner {
+      display: inline-block;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .topbar-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      main {
+        grid-template-columns: 1fr;
+      }
+
+      .result-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .diagnostics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 520px) {
+      .brand {
+        display: grid;
+        gap: 4px;
+      }
+
+      .brand span {
+        white-space: normal;
+      }
+
+      .sample-grid,
+      .result-grid,
+      .diagnostics {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <h1>ANPR/LPR</h1>
+          <span>Распознавание ГРНЗ Республики Казахстан</span>
+        </div>
+        <div class="status-line">
+          <span id="statusDot" class="status-dot"></span>
+          <span id="statusText">Проверка сервиса</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Загрузка изображения</h2>
+        </div>
+        <form id="controlForm" class="panel-body stack">
+          <label>
+            API key
+            <input id="apiKey" type="password" value="test-key" autocomplete="off">
+          </label>
+
+          <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Выбрать изображение">
+            <div>
+              <strong>Выберите фото или перетащите файл сюда</strong>
+              <span>Поддерживаются JPEG, PNG и другие форматы, которые читает Pillow/OpenCV.</span>
+            </div>
+          </div>
+          <input id="fileInput" type="file" accept="image/*" hidden>
+
+          <div id="fileMeta" class="file-meta"></div>
+
+          <div class="actions">
+            <button id="recognizeBtn" class="btn" type="button" disabled>
+              <span id="spinner" class="spinner"></span>
+              Распознать
+            </button>
+            <button id="clearBtn" class="btn secondary" type="button">Очистить</button>
+          </div>
+
+          <div>
+            <label>Тестовые изображения</label>
+            <div class="sample-grid">
+              <button class="sample" type="button" data-sample="/samples/wikimedia_license_plate_2012.png">143 ABA 12</button>
+              <button class="sample" type="button" data-sample="/samples/wikimedia_license_plate_of_kazakhstan.jpg">429 HUA 12</button>
+              <button class="sample" type="button" data-sample="/samples/wikimedia_tank_500_astana.jpg">798 AGT 03</button>
+            </div>
+          </div>
+
+          <div id="message" class="notice"></div>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Результат</h2>
+        </div>
+        <div class="panel-body">
+          <div id="previewWrap" class="preview-wrap">
+            <div id="previewPlaceholder" class="preview-placeholder">Предпросмотр появится после выбора файла.</div>
+            <img id="preview" alt="Загруженное изображение" hidden>
+            <div id="bbox" class="bbox"></div>
+          </div>
+
+          <div class="result-grid">
+            <div class="metric">
+              <span>Номер</span>
+              <strong id="plate" class="empty">нет данных</strong>
+            </div>
+            <div class="metric">
+              <span>Формат</span>
+              <strong id="formatted">нет данных</strong>
+            </div>
+            <div class="metric">
+              <span>Confidence</span>
+              <strong id="confidence">нет данных</strong>
+            </div>
+            <div class="metric">
+              <span>Время</span>
+              <strong id="processing">нет данных</strong>
+            </div>
+          </div>
+
+          <div class="diagnostics">
+            <div class="diagnostic">
+              <span>Raw OCR</span>
+              <strong id="ocrText">нет данных</strong>
+            </div>
+            <div class="diagnostic">
+              <span>OCR backend</span>
+              <strong id="ocrBackend">нет данных</strong>
+            </div>
+            <div class="diagnostic">
+              <span>OCR confidence</span>
+              <strong id="ocrConfidence">нет данных</strong>
+            </div>
+            <div class="diagnostic">
+              <span>Detector confidence</span>
+              <strong id="detectorConfidence">нет данных</strong>
+            </div>
+            <div class="diagnostic">
+              <span>Candidate</span>
+              <strong id="candidate">нет данных</strong>
+            </div>
+            <div class="diagnostic">
+              <span>Crop</span>
+              <strong id="cropSize">нет данных</strong>
+            </div>
+            <div class="diagnostic">
+              <span>Reason</span>
+              <strong id="reason">нет данных</strong>
+            </div>
+          </div>
+
+          <pre id="json" class="json">{}</pre>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const state = {
+      file: null,
+      objectUrl: null,
+      naturalWidth: 0,
+      naturalHeight: 0,
+      lastResult: null,
+    };
+
+    const els = {
+      apiKey: document.querySelector("#apiKey"),
+      dropzone: document.querySelector("#dropzone"),
+      fileInput: document.querySelector("#fileInput"),
+      fileMeta: document.querySelector("#fileMeta"),
+      recognizeBtn: document.querySelector("#recognizeBtn"),
+      clearBtn: document.querySelector("#clearBtn"),
+      message: document.querySelector("#message"),
+      previewWrap: document.querySelector("#previewWrap"),
+      preview: document.querySelector("#preview"),
+      previewPlaceholder: document.querySelector("#previewPlaceholder"),
+      bbox: document.querySelector("#bbox"),
+      plate: document.querySelector("#plate"),
+      formatted: document.querySelector("#formatted"),
+      confidence: document.querySelector("#confidence"),
+      processing: document.querySelector("#processing"),
+      json: document.querySelector("#json"),
+      ocrText: document.querySelector("#ocrText"),
+      ocrBackend: document.querySelector("#ocrBackend"),
+      ocrConfidence: document.querySelector("#ocrConfidence"),
+      detectorConfidence: document.querySelector("#detectorConfidence"),
+      candidate: document.querySelector("#candidate"),
+      cropSize: document.querySelector("#cropSize"),
+      reason: document.querySelector("#reason"),
+      statusDot: document.querySelector("#statusDot"),
+      statusText: document.querySelector("#statusText"),
+      spinner: document.querySelector("#spinner"),
+      controlForm: document.querySelector("#controlForm"),
+    };
+
+    function setMessage(text, type) {
+      els.message.textContent = text || "";
+      els.message.className = "notice";
+      if (type) {
+        els.message.classList.add(type);
+      }
+    }
+
+    function setStatus(text, type) {
+      els.statusText.textContent = text;
+      els.statusDot.className = "status-dot";
+      if (type) {
+        els.statusDot.classList.add(type);
+      }
+    }
+
+    function formatBytes(bytes) {
+      if (!bytes) return "0 B";
+      const units = ["B", "KB", "MB", "GB"];
+      const index = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), units.length - 1);
+      return `${(bytes / Math.pow(1024, index)).toFixed(index === 0 ? 0 : 1)} ${units[index]}`;
+    }
+
+    function setFile(file) {
+      if (!file) return;
+      state.file = file;
+      state.lastResult = null;
+      if (state.objectUrl) {
+        URL.revokeObjectURL(state.objectUrl);
+      }
+      state.objectUrl = URL.createObjectURL(file);
+      els.preview.src = state.objectUrl;
+      els.preview.hidden = false;
+      els.previewPlaceholder.hidden = true;
+      els.recognizeBtn.disabled = false;
+      els.fileMeta.innerHTML = `
+        <span class="chip">${file.name}</span>
+        <span class="chip">${formatBytes(file.size)}</span>
+        <span class="chip">${file.type || "image"}</span>
+      `;
+      hideBbox();
+      setResult(null);
+      setMessage("", null);
+    }
+
+    function hideBbox() {
+      els.bbox.style.display = "none";
+    }
+
+    function setResult(result) {
+      state.lastResult = result;
+      if (!result) {
+        els.plate.textContent = "нет данных";
+        els.plate.className = "empty";
+        els.formatted.textContent = "нет данных";
+        els.confidence.textContent = "нет данных";
+        els.processing.textContent = "нет данных";
+        els.json.textContent = "{}";
+        els.ocrText.textContent = "нет данных";
+        els.ocrBackend.textContent = "нет данных";
+        els.ocrConfidence.textContent = "нет данных";
+        els.detectorConfidence.textContent = "нет данных";
+        els.candidate.textContent = "нет данных";
+        els.cropSize.textContent = "нет данных";
+        els.reason.textContent = "нет данных";
+        hideBbox();
+        return;
+      }
+
+      els.plate.textContent = result.plate || result.reason || "не найден";
+      els.plate.className = result.plate ? "" : "empty";
+      els.formatted.textContent = result.formatted_plate || "нет данных";
+      els.confidence.textContent = typeof result.confidence === "number" ? result.confidence.toFixed(4) : "нет данных";
+      els.processing.textContent = typeof result.processing_ms === "number" ? `${result.processing_ms} ms` : "нет данных";
+      els.ocrText.textContent = result.ocr_text || "нет данных";
+      els.ocrBackend.textContent = result.ocr_backend || "нет данных";
+      els.ocrConfidence.textContent = typeof result.ocr_confidence === "number" ? result.ocr_confidence.toFixed(4) : "нет данных";
+      els.detectorConfidence.textContent = typeof result.detector_confidence === "number" ? result.detector_confidence.toFixed(4) : "нет данных";
+      els.candidate.textContent = result.candidate_formatted_plate || result.candidate_plate || "нет данных";
+      els.cropSize.textContent = result.crop_width && result.crop_height ? `${result.crop_width} x ${result.crop_height}` : "нет данных";
+      els.reason.textContent = result.reason || "нет данных";
+      els.json.textContent = JSON.stringify(result, null, 2);
+      drawBbox();
+    }
+
+    function drawBbox() {
+      const result = state.lastResult;
+      if (!result || !result.bbox || !state.naturalWidth || !state.naturalHeight) {
+        hideBbox();
+        return;
+      }
+
+      const imageRect = els.preview.getBoundingClientRect();
+      const wrapRect = els.previewWrap.getBoundingClientRect();
+      const scaleX = imageRect.width / state.naturalWidth;
+      const scaleY = imageRect.height / state.naturalHeight;
+      const box = result.bbox;
+
+      els.bbox.style.left = `${imageRect.left - wrapRect.left + box.x * scaleX}px`;
+      els.bbox.style.top = `${imageRect.top - wrapRect.top + box.y * scaleY}px`;
+      els.bbox.style.width = `${box.width * scaleX}px`;
+      els.bbox.style.height = `${box.height * scaleY}px`;
+      els.bbox.style.display = "block";
+    }
+
+    async function recognize() {
+      if (!state.file) return;
+      const form = new FormData();
+      form.append("file", state.file);
+
+      els.recognizeBtn.disabled = true;
+      els.recognizeBtn.classList.add("loading");
+      setMessage("Идет распознавание", "ok");
+
+      try {
+        const response = await fetch("/api/v1/recognize", {
+          method: "POST",
+          headers: {
+            "x-api-key": els.apiKey.value.trim(),
+          },
+          body: form,
+        });
+        const body = await response.json();
+        if (!response.ok) {
+          setResult(body);
+          const detail = body.detail || body;
+          throw new Error(detail.message || detail.error_code || `HTTP ${response.status}`);
+        }
+        setResult(body);
+        setMessage(body.plate ? "Номер распознан" : `Номер не распознан: ${body.reason || "unknown"}`, body.plate ? "ok" : "error");
+      } catch (error) {
+        setMessage(error.message || "Ошибка запроса", "error");
+      } finally {
+        els.recognizeBtn.classList.remove("loading");
+        els.recognizeBtn.disabled = !state.file;
+      }
+    }
+
+    async function loadSample(url) {
+      const response = await fetch(url);
+      const blob = await response.blob();
+      const name = url.split("/").pop() || "sample.jpg";
+      setFile(new File([blob], name, { type: blob.type || "image/jpeg" }));
+    }
+
+    function clearAll() {
+      state.file = null;
+      state.lastResult = null;
+      if (state.objectUrl) {
+        URL.revokeObjectURL(state.objectUrl);
+      }
+      state.objectUrl = null;
+      els.fileInput.value = "";
+      els.preview.hidden = true;
+      els.preview.removeAttribute("src");
+      els.previewPlaceholder.hidden = false;
+      els.fileMeta.innerHTML = "";
+      els.recognizeBtn.disabled = true;
+      setResult(null);
+      setMessage("", null);
+    }
+
+    async function checkReady() {
+      try {
+        const response = await fetch("/readyz");
+        const body = await response.json();
+        setStatus(body.status === "ready" ? "Сервис готов" : "Модели не готовы", body.status === "ready" ? "ok" : "err");
+      } catch (error) {
+        setStatus("Сервис недоступен", "err");
+      }
+    }
+
+    els.dropzone.addEventListener("click", () => els.fileInput.click());
+    els.dropzone.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        els.fileInput.click();
+      }
+    });
+    els.fileInput.addEventListener("change", (event) => setFile(event.target.files[0]));
+    els.recognizeBtn.addEventListener("click", recognize);
+    els.clearBtn.addEventListener("click", clearAll);
+    els.controlForm.addEventListener("submit", (event) => event.preventDefault());
+    els.preview.addEventListener("load", () => {
+      state.naturalWidth = els.preview.naturalWidth;
+      state.naturalHeight = els.preview.naturalHeight;
+      drawBbox();
+    });
+    window.addEventListener("resize", drawBbox);
+
+    ["dragenter", "dragover"].forEach((eventName) => {
+      els.dropzone.addEventListener(eventName, (event) => {
+        event.preventDefault();
+        els.dropzone.classList.add("dragover");
+      });
+    });
+    ["dragleave", "drop"].forEach((eventName) => {
+      els.dropzone.addEventListener(eventName, (event) => {
+        event.preventDefault();
+        els.dropzone.classList.remove("dragover");
+      });
+    });
+    els.dropzone.addEventListener("drop", (event) => {
+      const file = event.dataTransfer.files[0];
+      if (file) setFile(file);
+    });
+
+    document.querySelectorAll("[data-sample]").forEach((button) => {
+      button.addEventListener("click", () => loadSample(button.dataset.sample));
+    });
+
+    checkReady();
+  </script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.env
+venv/
+.venv/
+dist/
+build/
+*.egg-info/
+app/models/*.pt
+app/models/easyocr/*
+app/models/fast_plate_ocr/*
+!app/models/easyocr/.gitkeep
+tests/data/images/*
+!tests/data/images/.gitkeep

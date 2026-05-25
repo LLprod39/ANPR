@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: anpr-config
+data:
+  CONFIDENCE_THRESHOLD: "0.75"
+  MAX_IMAGE_SIZE_MB: "10"
+  LOG_LEVEL: "INFO"
+  REQUEST_TIMEOUT_MS: "3000"
+  AUTH_MODE: "api_key"
+  MAX_CONCURRENT_REQUESTS: "2"
+  MODEL_PATH: "/app/models/plate_detector.pt"
+  EASYOCR_MODEL_DIR: "/app/models/easyocr"
+  WARMUP_MODELS_ON_STARTUP: "true"

@@ -1,0 +1,72 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - generic [ref=e4]:
+      - generic [ref=e5]:
+        - heading "ANPR/LPR" [level=1] [ref=e6]
+        - generic [ref=e7]: Распознавание ГРНЗ Республики Казахстан
+      - generic [ref=e10]: Сервис готов
+  - main [ref=e11]:
+    - generic [ref=e12]:
+      - heading "Загрузка изображения" [level=2] [ref=e14]
+      - generic [ref=e15]:
+        - generic [ref=e16]:
+          - text: API key
+          - textbox "API key" [ref=e17]: test-key
+        - button "Выбрать изображение" [ref=e18] [cursor=pointer]:
+          - generic [ref=e19]:
+            - strong [ref=e20]: Выберите фото или перетащите файл сюда
+            - text: Поддерживаются JPEG, PNG и другие форматы, которые читает Pillow/OpenCV.
+        - generic [ref=e73]:
+          - generic [ref=e74]: wikimedia_tank_500_astana.jpg
+          - generic [ref=e75]: 291.4 KB
+          - generic [ref=e76]: image/jpeg
+        - generic [ref=e21]:
+          - button "Распознать" [ref=e22] [cursor=pointer]
+          - button "Очистить" [ref=e23] [cursor=pointer]
+        - generic [ref=e24]:
+          - generic [ref=e25]: Тестовые изображения
+          - generic [ref=e26]:
+            - button "143 ABA 12" [ref=e27] [cursor=pointer]
+            - button "429 HUA 12" [ref=e28] [cursor=pointer]
+            - button "798 AGT 03" [ref=e29] [cursor=pointer]
+        - generic [ref=e77]: Номер распознан
+    - generic [ref=e30]:
+      - heading "Результат" [level=2] [ref=e32]
+      - generic [ref=e33]:
+        - img "Загруженное изображение" [ref=e36]
+        - generic [ref=e37]:
+          - generic [ref=e38]:
+            - generic [ref=e39]: Номер
+            - strong [ref=e40]: 798AGT03
+          - generic [ref=e41]:
+            - generic [ref=e42]: Формат
+            - strong [ref=e43]: 798 AGT 03
+          - generic [ref=e44]:
+            - generic [ref=e45]: Confidence
+            - strong [ref=e46]: "0.8494"
+          - generic [ref=e47]:
+            - generic [ref=e48]: Время
+            - strong [ref=e49]: 254 ms
+        - generic [ref=e50]:
+          - generic [ref=e51]:
+            - generic [ref=e52]: Raw OCR
+            - strong [ref=e53]: 798AGT03
+          - generic [ref=e54]:
+            - generic [ref=e55]: OCR backend
+            - strong [ref=e56]: fastplate
+          - generic [ref=e57]:
+            - generic [ref=e58]: OCR confidence
+            - strong [ref=e59]: "0.9993"
+          - generic [ref=e60]:
+            - generic [ref=e61]: Detector confidence
+            - strong [ref=e62]: "0.5936"
+          - generic [ref=e63]:
+            - generic [ref=e64]: Candidate
+            - strong [ref=e65]: 798 AGT 03
+          - generic [ref=e66]:
+            - generic [ref=e67]: Crop
+            - strong [ref=e68]: 105 x 40
+          - generic [ref=e69]:
+            - generic [ref=e70]: Reason
+            - strong [ref=e71]: нет данных
+        - generic [ref=e72]: "{ \"plate\": \"798AGT03\", \"formatted_plate\": \"798 AGT 03\", \"country\": \"KZ\", \"confidence\": 0.8494, \"processing_ms\": 254, \"bbox\": { \"x\": 973, \"y\": 518, \"width\": 105, \"height\": 40 }, \"reason\": null, \"detector_confidence\": 0.5936, \"ocr_text\": \"798AGT03\", \"ocr_backend\": \"fastplate\", \"ocr_confidence\": 0.9993, \"candidate_plate\": \"798AGT03\", \"candidate_formatted_plate\": \"798 AGT 03\", \"plate_type\": \"civil\", \"corrections\": 0, \"crop_width\": 105, \"crop_height\": 40 }"

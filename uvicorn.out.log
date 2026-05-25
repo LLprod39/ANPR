@@ -1,0 +1,13 @@
+INFO:     127.0.0.1:50653 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54693 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54693 - "GET /readyz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62735 - "POST /api/v1/recognize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54693 - "POST /api/v1/recognize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50315 - "POST /api/v1/recognize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62732 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62732 - "GET /readyz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62732 - "POST /api/v1/recognize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55231 - "POST /api/v1/recognize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55231 - "POST /api/v1/recognize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52911 - "POST /api/v1/recognize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56675 - "GET /favicon.ico HTTP/1.1" 404 Not Found
